@@ -1,0 +1,208 @@
+// src/components/screens/contentcreationsteps/ContentCreationStep3.tsx
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  TextInput,
+  TouchableWithoutFeedback,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+} from "react-native";
+import styles from "../../styles";
+import { Feather } from "@expo/vector-icons";
+
+interface ContentCreationStep3Props {
+  onBack: () => void;
+  onNext: () => void;
+}
+
+export function ContentCreationStep3({
+  onBack,
+  onNext,
+}: ContentCreationStep3Props) {
+  const [useCase, setUseCase] = useState("");
+  const [duration, setDuration] = useState("");
+  const [proficiency, setProficiency] = useState("");
+  const [extraPrompt, setExtraPrompt] = useState("");
+
+  const [openDropdown, setOpenDropdown] = useState<
+    "usecase" | "proficiency" | null
+  >(null);
+
+  const useCaseOptions = ["Presentation", "Interview", "Debate", "Casual"];
+  const proficiencyOptions = ["Beginner", "Intermediate", "Advanced"];
+
+  const handleReset = () => {
+    setUseCase("");
+    setDuration("");
+    setProficiency("");
+    setExtraPrompt("");
+    setOpenDropdown(null);
+  };
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={{ flex: 1 }}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
+    >
+      <TouchableWithoutFeedback
+        onPress={() => {
+          Keyboard.dismiss();
+          setOpenDropdown(null);
+        }}
+      >
+        <View style={styles.step_container}>
+          {/* Back button */}
+          <TouchableOpacity onPress={onBack} style={styles.step_backButton}>
+            <Feather name="chevron-left" size={24} color="#212525" />
+          </TouchableOpacity>
+
+          {/* Section Title */}
+          <Text style={styles.step_sectionTitle}>Parameters</Text>
+
+          {/* Reset button */}
+          <TouchableOpacity
+            onPress={handleReset}
+            style={{ position: "absolute", right: 24, top: 128 }}
+          >
+            <Text style={{ color: "rgba(33,37,37,0.5)", fontSize: 14 }}>
+              Reset
+            </Text>
+            <View
+              style={{
+                width: 36,
+                height: 1,
+                backgroundColor: "rgba(33,37,37,0.5)",
+                marginTop: 1,
+              }}
+            />
+          </TouchableOpacity>
+
+          <ScrollView 
+            style={{ flex: 1 }}
+            contentContainerStyle={{ paddingBottom: 100 }}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* ===== USE CASE ===== */}
+            <Text style={styles.step_label}>Use case</Text>
+
+            <TouchableOpacity
+              style={styles.step_dropdown}
+              onPress={() =>
+                setOpenDropdown(openDropdown === "usecase" ? null : "usecase")
+              }
+            >
+              <Text style={styles.step_dropdownText}>
+                {useCase || "Select use case"}
+              </Text>
+              <Text style={styles.step_dropdownArrow}>⌄</Text>
+            </TouchableOpacity>
+
+            {openDropdown === "usecase" && (
+              <View style={styles.step_dropdownMenu}>
+                {useCaseOptions.map((item) => (
+                  <TouchableOpacity
+                    key={item}
+                    style={[
+                      styles.step_dropdownItem,
+                      useCase === item && styles.step_dropdownItemSelected,
+                    ]}
+                    onPress={() => {
+                      setUseCase(item);
+                      setOpenDropdown(null);
+                    }}
+                  >
+                    <Text style={styles.step_dropdownItemText}>{item}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+
+            {/* ===== DURATION ===== */}
+            <Text style={styles.step_label}>Duration</Text>
+
+            <View style={styles.step_inputBox}>
+              <TextInput
+                placeholder="Enter duration"
+                placeholderTextColor="#212525"
+                style={{ fontSize: 14, width: "100%" }}
+                value={duration}
+                onChangeText={setDuration}
+                keyboardType="numeric"
+              />
+            </View>
+
+            {/* ===== PROFICIENCY ===== */}
+            <Text style={styles.step_label}>Proficiency</Text>
+
+            <TouchableOpacity
+              style={styles.step_dropdown}
+              onPress={() =>
+                setOpenDropdown(
+                  openDropdown === "proficiency" ? null : "proficiency"
+                )
+              }
+            >
+              <Text style={styles.step_dropdownText}>
+                {proficiency || "Select level of proficiency"}
+              </Text>
+              <Text style={styles.step_dropdownArrow}>⌄</Text>
+            </TouchableOpacity>
+
+            {openDropdown === "proficiency" && (
+              <View style={styles.step_dropdownMenu}>
+                {proficiencyOptions.map((item) => (
+                  <TouchableOpacity
+                    key={item}
+                    style={[
+                      styles.step_dropdownItem,
+                      proficiency === item && styles.step_dropdownItemSelected,
+                    ]}
+                    onPress={() => {
+                      setProficiency(item);
+                      setOpenDropdown(null);
+                    }}
+                  >
+                    <Text style={styles.step_dropdownItemText}>{item}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+
+            {/* ===== ADDITIONAL PROMPT ===== */}
+            <Text style={styles.step_label}>Additional prompt</Text>
+
+            <View
+              style={[
+                styles.step_inputBox,
+                { height: 100, paddingVertical: 10, alignItems: "flex-start" },
+              ]}
+            >
+              <TextInput
+                placeholder="Enter your prompt"
+                placeholderTextColor="#212525"
+                style={{ width: "100%", fontSize: 14 }}
+                value={extraPrompt}
+                onChangeText={setExtraPrompt}
+                multiline
+              />
+            </View>
+
+            {/* MODIFY SCRIPT BUTTON */}
+            <TouchableOpacity
+              style={[styles.step_nextButton, { flexDirection: "row", gap: 8, marginTop: 105 }]}
+              onPress={onNext}
+            >
+              <Text style={styles.step_nextText}>Modify Script</Text>
+              <Feather name="zap" size={24} color="#453071" />
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
+  );
+}
