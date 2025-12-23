@@ -1,43 +1,19 @@
 // src/components/screens/HomeScreen.tsx
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import styles from '../styles';
 import AuthBg from "../../assets/home.svg"; 
-import { supabase } from "../lib/supabase";
 
 export default function HomeScreen() {
   const navigation = useNavigation<any>();
-  const route = useRoute<any>();
-  
-  const [userName, setUserName] = useState("User");
-  const userEmail = route.params?.userEmail;
 
-  useEffect(() => {
-    const fetchUserName = async () => {
-      if (userEmail) {
-        try {
-          const { data, error } = await supabase
-            .from("users")
-            .select("name")
-            .eq("email", userEmail)
-            .single();
-
-          if (data && !error) {
-            setUserName(data.name);
-          }
-        } catch (error) {
-          console.error("Error fetching user name:", error);
-        }
-      }
-    };
-
-    fetchUserName();
-  }, [userEmail]);
 
   return (
     <ScrollView contentContainerStyle={styles.home_container}>
-      <Text style={styles.home_greeting}>Hello, {userName}!</Text>
+      <Text style={styles.home_greeting}>
+        Hello, Arjun!
+      </Text>
 
       <View style={styles.home_card}>
         <AuthBg width="100%" height="100%" style={styles.headerhomeSvg} />
@@ -51,7 +27,6 @@ export default function HomeScreen() {
 
       <Text style={styles.home_sectionTitle}>Get Started</Text>
 
-      {/* Navigation buttons */}
       <TouchableOpacity
         style={styles.home_featureCard}
         onPress={() => navigation.navigate('ContentCreation')}

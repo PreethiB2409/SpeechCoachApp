@@ -4,6 +4,11 @@
     "slug": "speechcoachFINAL",
     "version": "1.0.0",
     "orientation": "portrait",
+
+    "extra": {
+      "GEMINI_API_KEY": "AIzaSyA9f1gn2SW8Ukb7fiXM5s3L_pnlgBUV8a8"
+    },
+
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,

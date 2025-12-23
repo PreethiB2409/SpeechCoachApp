@@ -1,14 +1,10 @@
 // src/components/screens/contentcreationsteps/ContentCreationStep4.tsx
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
   TouchableOpacity,
-  TextInput,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard,
+  ScrollView,
 } from "react-native";
 import styles from "../../styles";
 import { Feather } from "@expo/vector-icons";
@@ -16,15 +12,16 @@ import { Feather } from "@expo/vector-icons";
 interface ContentCreationStep4Props {
   onComplete: () => void;
   onBack: () => void;
+  scriptText: string;
 }
 
-export function ContentCreationStep4({ onComplete, onBack }: ContentCreationStep4Props) {
+export function ContentCreationStep4({
+  onComplete,
+  onBack,
+  scriptText,
+}: ContentCreationStep4Props) {
+
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.step_container}>
           
           {/* Back */}
@@ -35,36 +32,34 @@ export function ContentCreationStep4({ onComplete, onBack }: ContentCreationStep
           {/* Title */}
           <Text style={styles.step_title}>Script preview</Text>
 
-          {/* Edit Icon */}
-          <TouchableOpacity style={{ position: "absolute", top: 120, right: 30 }}>
-            <Feather name="edit-2" size={18} color="#212525" />
-          </TouchableOpacity>
-
           {/* Preview box */}
           <View
             style={{
               borderWidth: 1,
               borderColor: "#E5E5E5",
               borderRadius: 12,
-              height: 426,
+              height: 500,
               marginTop: 8,
               padding: 14,
               backgroundColor: "#fff",
             }}
           >
-            <TextInput
-              style={{ flex: 1, fontSize: 14, color: "#333" }}
-              multiline
-              placeholder="Your generated script will appear here..."
-              placeholderTextColor="rgba(33,37,37,0.5)"
-            />
+            <ScrollView
+              contentContainerStyle={{ paddingBottom: 20 }}
+              showsVerticalScrollIndicator={true}
+            >
+              <Text style={{ fontSize: 14, color: "#333", lineHeight: 20 }}>
+                {scriptText}
+
+              </Text>
+            </ScrollView>
           </View>
 
           {/* Buttons */}
           <TouchableOpacity
             style={[
               styles.step_nextButton,
-              { marginTop: 100, backgroundColor: "#f5d9e5", flexDirection: "row" },
+              { marginTop: 40, backgroundColor: "#f5d9e5", flexDirection: "row" },
             ]}
             onPress={onComplete}
           >
@@ -103,7 +98,5 @@ export function ContentCreationStep4({ onComplete, onBack }: ContentCreationStep
           </TouchableOpacity>
 
         </View>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
   );
 }

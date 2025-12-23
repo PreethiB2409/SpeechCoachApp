@@ -5,9 +5,9 @@ import { useNavigation } from "@react-navigation/native";
 import { SpeechPracticeStep1 } from "../screens/speechdeliverysteps/SpeechPracticeStep1";
 import { SpeechPracticeStep2 } from "../screens/speechdeliverysteps/SpeechPracticeStep2";
 import { SpeechPracticeStep3 } from "../screens/speechdeliverysteps/SpeechPracticeStep3";
-import { SpeechPracticeStep4 } from "../screens/speechdeliverysteps/SpeechPracticeStep4"; // Virtual Audience
-import { SpeechPracticeStep5 } from "../screens/speechdeliverysteps/SpeechPracticeStep5"; // Mirror Mode
-import { SpeechPracticeStep6 } from "../screens/speechdeliverysteps/SpeechPracticeStep6"; // Mic & Audio Settings
+import { SpeechPracticeStep4 } from "../screens/speechdeliverysteps/SpeechPracticeStep4"; 
+import { SpeechPracticeStep5 } from "../screens/speechdeliverysteps/SpeechPracticeStep5"; 
+import { SpeechPracticeStep6 } from "../screens/speechdeliverysteps/SpeechPracticeStep6"; 
 
 export default function SpeechPracticeFlow() {
   const navigation = useNavigation<any>();
@@ -19,6 +19,10 @@ export default function SpeechPracticeFlow() {
 
   // file for step 1 → step 2
   const [uploadedFile, setUploadedFile] = useState<any>(null);
+
+  const [demographic, setDemographic] = useState<
+    "Mixed" | "Students" | "Professionals" | null
+  >(null);
 
   // ----------------------------------------------------------
   // Navigation Handlers
@@ -38,8 +42,14 @@ export default function SpeechPracticeFlow() {
     // Step 5 → Step 6
     if (currentStep === 5) return setCurrentStep(6);
 
-    // Step 6 → finish
-    if (currentStep === 6) return navigation.goBack();
+    // Step 6 → SpeechPracticeStep7 (full-screen session)
+    if (currentStep === 6) {
+      navigation.navigate("SpeechPracticeStep7", {
+        videoType: mode,
+        demographic: demographic,
+      });
+      return;
+    }
   };
 
   const handleBack = () => {
@@ -89,7 +99,7 @@ export default function SpeechPracticeFlow() {
           onNext={handleNext}
           onBack={handleBack}
           file={uploadedFile}
-          clearFile={() => setUploadedFile(null)}
+          onDeleteFile={() => setUploadedFile(null)}
         />
       )}
 
@@ -106,6 +116,7 @@ export default function SpeechPracticeFlow() {
           onNext={handleNext}
           onBack={handleBack}
           onSwitchToMirrorMode={switchToMirrorMode}
+          onSelectDemographic={setDemographic}
         />
       )}
 
@@ -123,6 +134,8 @@ export default function SpeechPracticeFlow() {
         <SpeechPracticeStep6
           onNext={handleNext}
           onBack={handleBack}
+          videoType={mode}
+          demographic={demographic}
         />
       )}
     </>

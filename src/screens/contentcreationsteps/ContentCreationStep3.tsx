@@ -1,5 +1,5 @@
 // src/components/screens/contentcreationsteps/ContentCreationStep3.tsx
-import React, { useState } from "react";
+import React, { useState , useEffect } from "react";
 import {
   View,
   Text,
@@ -12,17 +12,25 @@ import {
   ScrollView,
 } from "react-native";
 import styles from "../../styles";
-import { Feather } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
+import { generateSpeechWithGemini } from "../../services/gemini";
+import * as FileSystem from "expo-file-system/legacy";
+import { ActivityIndicator } from "react-native";
 
 interface ContentCreationStep3Props {
   onBack: () => void;
   onNext: () => void;
+  file: any;
+  onScriptGenerated: (script: string) => void;
 }
 
 export function ContentCreationStep3({
   onBack,
   onNext,
+  file,
+  onScriptGenerated,
 }: ContentCreationStep3Props) {
+
   const [useCase, setUseCase] = useState("");
   const [duration, setDuration] = useState("");
   const [proficiency, setProficiency] = useState("");
@@ -42,6 +50,43 @@ export function ContentCreationStep3({
     setExtraPrompt("");
     setOpenDropdown(null);
   };
+
+  const [loading, setLoading] = useState(false);
+
+  const handleModifyScript = async () => {
+  if (loading) return;
+
+    try {
+      setLoading(true);
+
+    if (!file?.uri) {
+      alert("No file selected");
+      return;
+    }
+
+    // Read .txt file (safe)
+    const fileContent = await FileSystem.readAsStringAsync(file.uri);
+
+    const prompt = `
+    You are an expert public speaking coach.
+
+    Rewrite the following content into a beginner/intermediate level speech. Only give the speech name and content. Nothing else
+
+    CONTENT:
+    ${fileContent}
+    `;
+
+    const generatedScript = await generateSpeechWithGemini(prompt);
+
+    onScriptGenerated(generatedScript);
+    onNext();
+  } catch (error) {
+    console.error("Error generating script:", error);
+    alert("Failed to generate script");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <KeyboardAvoidingView
@@ -67,7 +112,7 @@ export function ContentCreationStep3({
           {/* Reset button */}
           <TouchableOpacity
             onPress={handleReset}
-            style={{ position: "absolute", right: 24, top: 128 }}
+            style={{ position: "absolute", right: 24, top: 135 }}
           >
             <Text style={{ color: "rgba(33,37,37,0.5)", fontSize: 14 }}>
               Reset
@@ -96,10 +141,15 @@ export function ContentCreationStep3({
                 setOpenDropdown(openDropdown === "usecase" ? null : "usecase")
               }
             >
-              <Text style={styles.step_dropdownText}>
+              <Text style={[
+                styles.step_dropdownText,
+                useCase && { color: "#212525" }
+              ]}>
                 {useCase || "Select use case"}
               </Text>
-              <Text style={styles.step_dropdownArrow}>⌄</Text>
+              <View style={{ width: 40, alignItems: "center" }}>
+                <Ionicons name="chevron-down" style={styles.step_dropdownArrow} />
+              </View>
             </TouchableOpacity>
 
             {openDropdown === "usecase" && (
@@ -128,8 +178,12 @@ export function ContentCreationStep3({
             <View style={styles.step_inputBox}>
               <TextInput
                 placeholder="Enter duration"
-                placeholderTextColor="#212525"
-                style={{ fontSize: 14, width: "100%" }}
+                placeholderTextColor="#909292"
+                style={{ 
+                  fontSize: 14, 
+                  width: "100%",
+                  color: duration ? "#212525" : "#909292"
+                }}
                 value={duration}
                 onChangeText={setDuration}
                 keyboardType="numeric"
@@ -147,10 +201,15 @@ export function ContentCreationStep3({
                 )
               }
             >
-              <Text style={styles.step_dropdownText}>
+              <Text style={[
+                styles.step_dropdownText,
+                proficiency && { color: "#212525" }
+              ]}>
                 {proficiency || "Select level of proficiency"}
               </Text>
-              <Text style={styles.step_dropdownArrow}>⌄</Text>
+              <View style={{ width: 40, alignItems: "center"}}>
+                <Ionicons name="chevron-down" style={styles.step_dropdownArrow} />
+              </View>
             </TouchableOpacity>
 
             {openDropdown === "proficiency" && (
@@ -184,8 +243,12 @@ export function ContentCreationStep3({
             >
               <TextInput
                 placeholder="Enter your prompt"
-                placeholderTextColor="#212525"
-                style={{ width: "100%", fontSize: 14 }}
+                placeholderTextColor="#909292"
+                style={{ 
+                  width: "100%", 
+                  fontSize: 14,
+                  color: extraPrompt ? "#212525" : "#909292"
+                }}
                 value={extraPrompt}
                 onChangeText={setExtraPrompt}
                 multiline
@@ -194,11 +257,27 @@ export function ContentCreationStep3({
 
             {/* MODIFY SCRIPT BUTTON */}
             <TouchableOpacity
-              style={[styles.step_nextButton, { flexDirection: "row", gap: 8, marginTop: 105 }]}
-              onPress={onNext}
+              style={[
+                styles.step_nextButton,
+                {
+                  marginTop: 24,
+                  opacity: loading ? 0.7 : 1,
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                },
+              ]}
+              onPress={handleModifyScript}
+              disabled={loading}
             >
-              <Text style={styles.step_nextText}>Modify Script</Text>
-              <Feather name="zap" size={24} color="#453071" />
+              {loading ? (
+                <ActivityIndicator color="#453071" />
+              ) : (
+                <>
+                  <Text style={styles.step_nextText}>Modify Script</Text>
+                  <Feather name="zap" size={20} color="#453071" />
+                </>
+              )}
             </TouchableOpacity>
           </ScrollView>
         </View>

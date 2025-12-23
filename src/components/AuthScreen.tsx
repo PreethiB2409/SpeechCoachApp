@@ -96,8 +96,8 @@ export default function AuthScreen() {
 
           <Text style={styles.headerSubtitle}>
             {tab === "signup"
-              ? "Let's get you started"
-              : "Please enter your details to sign in"}
+              ? "Welcome! Sign in to begin your journey."
+              : "Welcome back! Let's dive back in."}
           </Text>
         </View>
       </View>
@@ -113,6 +113,7 @@ export default function AuthScreen() {
                 onChangeText={setName}
                 placeholder="Enter your name"
                 style={styles.input}
+                placeholderTextColor="#909292"
               />
             </>
           )}
@@ -125,6 +126,7 @@ export default function AuthScreen() {
             autoCapitalize="none"
             keyboardType="email-address"
             style={styles.input}
+            placeholderTextColor="#909292"
           />
 
           <Text style={styles.inputLabel}>Password</Text>
@@ -134,6 +136,7 @@ export default function AuthScreen() {
             placeholder="Enter a password"
             secureTextEntry
             style={styles.input}
+            placeholderTextColor="#909292"
           />
 
           {tab === "login" && (

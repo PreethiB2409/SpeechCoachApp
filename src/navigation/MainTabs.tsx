@@ -7,7 +7,7 @@ import HomeScreen from '../screens/HomeScreen';
 import JournalScreen from '../screens/JournalScreen';
 import ProgressScreen from '../screens/ProgressScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import { Feather } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { MainStackParamList } from './MainStack';
 
 const Tab = createBottomTabNavigator();
@@ -16,9 +16,7 @@ type MainTabsRouteProp = RouteProp<MainStackParamList, 'Tabs'>;
 
 export default function MainTabs() {
   const route = useRoute<MainTabsRouteProp>();
-  const userEmail = route.params?.userEmail;
 
-  // Create a wrapper component that passes the isLoggedIn prop
   function ProfileScreenWrapper() {
     const isLoggedIn = true;
     return <ProfileScreen isLoggedIn={isLoggedIn} />;
@@ -30,8 +28,8 @@ export default function MainTabs() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarShowLabel: true,
-        tabBarActiveTintColor: '#453071',  // Active icon & label color
-        tabBarInactiveTintColor: '#999',   // Inactive icon & label color
+        tabBarActiveTintColor: '#453071',
+        tabBarInactiveTintColor: '#999',
         tabBarStyle: {
           backgroundColor: 'white',
           borderTopWidth: 1,
@@ -46,41 +44,42 @@ export default function MainTabs() {
           marginTop: 4,
         },
         tabBarIcon: ({ color, size, focused }) => {
-          let name: React.ComponentProps<typeof Feather>['name'] = 'home';
-          if (route.name === 'Home') name = 'home';
-          if (route.name === 'Journal') name = 'book-open';
-          if (route.name === 'Progress') name = 'bar-chart-2';
-          if (route.name === 'Profile') name = 'user';
-          
-          return <Feather name={name} size={size} color={color} />;
+          let iconName: keyof typeof Ionicons.glyphMap = 'home-outline';
+
+          if (route.name === 'Home')
+            iconName = focused ? 'home' : 'home-outline';
+
+          if (route.name === 'Journal')
+            iconName = focused ? 'book' : 'book-outline';
+
+          if (route.name === 'Progress')
+            iconName = focused ? 'bar-chart' : 'bar-chart-outline';
+
+          if (route.name === 'Profile')
+            iconName = focused ? 'person' : 'person-outline';
+
+          return <Ionicons name={iconName} size={size} color={color} />;
         }
       })}
     >
       <Tab.Screen 
         name="Home" 
         component={HomeScreen}
-        initialParams={{ userEmail }}
       />
       <Tab.Screen 
         name="Progress" 
         component={ProgressScreen}
-        options={{
-          tabBarLabel: 'Progress'
-        }}
+        options={{ tabBarLabel: 'Progress' }}
       />
       <Tab.Screen 
         name="Journal" 
         component={JournalScreen}
-        options={{
-          tabBarLabel: 'Journal'
-        }}
+        options={{ tabBarLabel: 'Journal' }}
       />
       <Tab.Screen 
         name="Profile" 
         component={ProfileScreenWrapper}
-        options={{
-          tabBarLabel: 'Profile'
-        }}
+        options={{ tabBarLabel: 'Profile' }}
       />
     </Tab.Navigator>
   );

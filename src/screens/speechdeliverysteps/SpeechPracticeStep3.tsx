@@ -13,7 +13,7 @@ import {
   Platform,
 } from "react-native";
 import styles from "../../styles";
-import { Feather } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 
 interface SpeechPracticeStep3Props {
   onNext: () => void;
@@ -63,14 +63,14 @@ export function SpeechPracticeStep3({ onNext, onBack }: SpeechPracticeStep3Props
           {/* Reset */}
           <TouchableOpacity
             onPress={handleReset}
-            style={{ position: "absolute", right: 24, top: 130 }}
+            style={{ position: "absolute", right: 24, top: 135 }}
           >
-            <Text style={{ color: "rgba(33,37,37,0.5)", fontSize: 14 }}>Reset</Text>
+            <Text style={{ color: "#909292", fontSize: 14 }}>Reset</Text>
             <View
               style={{
                 width: 36,
                 height: 1,
-                backgroundColor: "rgba(33,37,37,0.5)",
+                backgroundColor: "#909292",
                 marginTop: 1,
               }}
             />
@@ -91,10 +91,15 @@ export function SpeechPracticeStep3({ onNext, onBack }: SpeechPracticeStep3Props
                 setOpenDropdown(openDropdown === "usecase" ? null : "usecase")
               }
             >
-            <Text style={styles.step_dropdownText}>
+            <Text style={[
+              styles.step_dropdownText,
+              useCase && { color: "#212525" }
+            ]}>
               {useCase || "Select use case"}
                 </Text>
-                <Text style={styles.step_dropdownArrow}>⌄</Text>
+                <View style={{ width: 40, alignItems: "center" }}>
+                  <Ionicons name="chevron-down" style={styles.step_dropdownArrow} />
+                </View>
             </TouchableOpacity>
           
               {openDropdown === "usecase" && (
@@ -123,8 +128,12 @@ export function SpeechPracticeStep3({ onNext, onBack }: SpeechPracticeStep3Props
                       <View style={styles.step_inputBox}>
                         <TextInput
                           placeholder="Enter duration"
-                          placeholderTextColor="#212525"
-                          style={{ fontSize: 14, width: "100%" }}
+                          placeholderTextColor="#909292"
+                          style={{ 
+                            fontSize: 14, 
+                            width: "100%",
+                            color: duration ? "#212525" : "#909292"
+                          }}
                           value={duration}
                           onChangeText={setDuration}
                           keyboardType="numeric"

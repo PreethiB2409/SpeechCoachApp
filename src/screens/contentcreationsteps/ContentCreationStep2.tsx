@@ -33,7 +33,7 @@ export function ContentCreationStep2({
 
       <Text style={styles.step_title}>Content Creation and Refinement</Text>
       <Text style={styles.step_subtitle}>
-        Lorem ipsum dolor sit amet, consect adipiscing elit
+        Shape your ideas into powerful speeches.
       </Text>
 
       {/* FILE PREVIEW BOX */}

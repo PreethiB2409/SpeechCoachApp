@@ -14,9 +14,10 @@ interface Props {
   onNext: () => void;
   onBack: () => void;
   onSwitchToMirrorMode: () => void;
+  onSelectDemographic: (demo: "Mixed" | "Students" | "Professionals") => void;
 }
 
-export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode }: Props) {
+export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode,onSelectDemographic }: Props) {
   // ───────────────────────────────────────────────
   // STATE
   // ───────────────────────────────────────────────
@@ -206,6 +207,10 @@ export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode }: Pr
                             onPress={() => {
                               setDemographic(item);
                               setOpenDropdown(null);
+
+                              if (item === "Mixed" || item === "Students" || item === "Professionals") {
+                                onSelectDemographic(item);
+                              }
                             }}
                           >
                             <Text style={styles.step_dropdownItemText}>{item}</Text>

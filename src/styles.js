@@ -39,6 +39,7 @@ export default StyleSheet.create({
     borderColor: '#e5e7eb',
     marginBottom: vs(12),
     fontSize: ms(16),
+    color: "#212525",
   },
 
   // ====== ONBOARDING FLOW ======
@@ -698,7 +699,7 @@ googleText: {
   },
   step_dropdownText: {
     fontSize: ms(14),
-    color: "#212525",
+    color: "#909292",
   },
   step_dropdownArrow: {
     fontSize: ms(18),
@@ -812,4 +813,18 @@ googleText: {
     justifyContent: "space-between",
     marginTop: 10,
   },
+
+  section_title: {
+  fontSize: 20,
+  fontWeight: "700",
+  color: "#212525",
+  marginTop: 24,
+  marginBottom: 12,
+},
+
+grid_row: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+},
+
 });

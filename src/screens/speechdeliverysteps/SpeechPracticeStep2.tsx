@@ -33,7 +33,7 @@ export function SpeechPracticeStep2({
 
       <Text style={styles.step_title}>Speech Delivery Practice</Text>
       <Text style={styles.step_subtitle}>
-        Lorem ipsum dolor sit amet, consect adipiscing elit
+        Perfect speaking and connect with your audience.
       </Text>
 
       {/* FILE PREVIEW BOX */}

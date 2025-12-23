@@ -1,26 +1,52 @@
-// src/components/screens/speechdeliverysteps/SpeechPracticeStep6.tsx
-import React from "react";
-import { View, Text, TouchableOpacity, Image } from "react-native";
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, TouchableOpacity } from "react-native";
+import { Video, ResizeMode } from "expo-av";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import styles from "../../styles";
 import { Feather } from "@expo/vector-icons";
 
-interface Props {
+interface Step6Props {
   onNext: () => void;
   onBack: () => void;
+  videoType: "virtual" | "mirror";
+  demographic: "Mixed" | "Students" | "Professionals" | null;
 }
 
-export function SpeechPracticeStep6({ onNext, onBack }: Props) {
+export function SpeechPracticeStep6({
+  onNext,
+  onBack,
+  videoType,
+  demographic,
+}: Step6Props) {
+  const videoRef = useRef<Video>(null);
+
+  // ✅ New Expo Camera permission hook
+  const [permission, requestPermission] = useCameraPermissions();
+
+  useEffect(() => {
+    if (videoType === "mirror" && !permission?.granted) {
+      requestPermission();
+    }
+  }, [videoType]);
+
+  // ✅ Virtual audience video selection
+  const videoSource =
+    demographic === "Students"
+      ? require("../../../assets/students.mp4")
+      : demographic === "Professionals"
+      ? require("../../../assets/professionals.mp4")
+      : require("../../../assets/mixed.mp4");
+
   return (
     <View style={styles.step_container}>
-      {/* Back Button */}
+      {/* Back */}
       <TouchableOpacity style={styles.step_backButton} onPress={onBack}>
         <Feather name="chevron-left" size={24} color="#212525" />
       </TouchableOpacity>
 
-      {/* Title */}
       <Text style={styles.step_title}>Mic and Audio Settings</Text>
 
-      {/* HARD-CODED VIDEO BOX */}
+      {/* VIDEO / CAMERA PREVIEW */}
       <View
         style={{
           width: "100%",
@@ -32,37 +58,50 @@ export function SpeechPracticeStep6({ onNext, onBack }: Props) {
           justifyContent: "center",
           alignItems: "center",
           marginTop: 15,
+          overflow: "hidden",
         }}
       >
-        <Image
-          source={require("../../../assets/1.png")}
-          style={{ width: 120, height: 60, tintColor: "#453071" }}
-          resizeMode="contain"
-        />
+        {videoType === "mirror" ? (
+          permission?.granted && (
+            <CameraView
+              style={{ width: "100%", height: "100%" }}
+              facing="front"
+            />
+          )
+        ) : (
+          <Video
+            ref={videoRef}
+            source={videoSource}
+            style={{ width: "100%", height: "100%" }}
+            resizeMode={ResizeMode.CONTAIN}
+            shouldPlay
+            isLooping
+            isMuted
+          />
+        )}
       </View>
 
-      {/* SETTINGS LIST */}
+      {/* SETTINGS (UNCHANGED UI) */}
       <View style={{ marginTop: 30 }}>
-        {/* CAMERA ROW */}
         <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
           <Text style={{ fontSize: 16, color: "#111" }}>Camera</Text>
-          <Text style={{ fontSize: 16, color: "#666" }}>iPhone Back Camera</Text>
+          <Text style={{ fontSize: 16, color: "#666" }}>
+            {videoType === "mirror" ? "iPhone Front Camera" : "Virtual Audience"}
+          </Text>
         </View>
 
-        {/* MIC ROW */}
         <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
           <Text style={{ fontSize: 16, color: "#111" }}>Mic</Text>
           <Text style={{ fontSize: 16, color: "#666" }}>Built-in Microphone</Text>
         </View>
 
-        {/* SPEAKER ROW */}
         <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
           <Text style={{ fontSize: 16, color: "#111" }}>Speaker</Text>
           <Text style={{ fontSize: 16, color: "#666" }}>iPhone Speaker</Text>
         </View>
       </View>
 
-      {/* BEGIN BUTTON */}
+      {/* BEGIN */}
       <TouchableOpacity
         style={[
           styles.primary_button,

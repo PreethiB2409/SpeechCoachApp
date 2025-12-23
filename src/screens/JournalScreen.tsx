@@ -6,17 +6,17 @@ import { Feather } from '@expo/vector-icons';
 export default function JournalScreen() {
   // Fake data for now – you can later replace with real entries
   const todayEntries = [
-    { title: "Lorem ipsum", date: "13/10/25" },
-    { title: "Lorem ipsum", date: "13/10/25" }
+    { title: "Speech - 'Importance of Education'", date: "13/10/25" },
+    { title: "New Words Learnt", date: "13/10/25" }
   ];
 
   const yesterdayEntries = [
-    { title: "Lorem ipsum", date: "23/09/25" },
-    { title: "Lorem ipsum", date: "09/09/25" }
+    { title: "Notes for Lecture", date: "12/10/25" },
+    { title: "Important Resources", date: "12/10/25" }
   ];
 
   const olderEntries = [
-    { title: "Lorem ipsum", date: "13/10/25" }
+    { title: "Speech Requirements", date: "08/10/25" }
   ];
 
   const renderEntry = (item: { title: string; date: string }, idx: number) => (

@@ -16,8 +16,10 @@ export function ContentCreationStep1({ onNext, onBack, onFileSelect }: ContentCr
   const handleFilePick = async () => {
   try {
     const result = await DocumentPicker.getDocumentAsync({
-      multiple: false,
-    });
+    type: "text/plain",
+    multiple: false,
+  });
+
 
     if (!result.canceled && result.assets && result.assets.length > 0) {
       const file = result.assets[0];     
@@ -40,7 +42,7 @@ export function ContentCreationStep1({ onNext, onBack, onFileSelect }: ContentCr
 
       <Text style={styles.step_title}>Content Creation and Refinement</Text>
       <Text style={styles.step_subtitle}>
-        Lorem ipsum dolor sit amet, consect adipiscing elit, sed sed do eiusmod
+        Shape your ideas into powerful speeches.
       </Text>
 
       {/* Upload Box */}
@@ -50,7 +52,7 @@ export function ContentCreationStep1({ onNext, onBack, onFileSelect }: ContentCr
       >
         <View style={{ alignItems: "center", gap:4 }}>
           <Feather name="upload" size={24} color="#212525" />
-          <Text style={{ fontSize: 16 }}>Browse files</Text>
+          <Text style={{ fontSize: 16 }}>Browse files (.txt only)</Text>
           <Text style={{ fontSize: 14, color: "red", marginTop: 4 }}>
             Max file size: 10MB
           </Text>

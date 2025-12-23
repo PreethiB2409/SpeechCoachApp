@@ -1,4 +1,3 @@
-// src/components/screens/ContentCreationFlow.tsx
 import React, { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { ContentCreationStep1 } from "./contentcreationsteps/ContentCreationStep1";
@@ -10,11 +9,10 @@ export default function ContentCreationFlow() {
   const navigation = useNavigation<any>();
   const [currentStep, setCurrentStep] = useState(1);
 
-  const [uploadedFile, setUploadedFile] = useState<any>(null); // stores file
+  const [uploadedFile, setUploadedFile] = useState<any>(null);
+  const [generatedScript, setGeneratedScript] = useState<string>("");
 
-  const handleNext = () => {
-    setCurrentStep((p) => p + 1);
-  };
+  const handleNext = () => setCurrentStep((p) => p + 1);
 
   const handleBack = () => {
     if (currentStep === 1) navigation.goBack();
@@ -27,7 +25,7 @@ export default function ContentCreationFlow() {
         <ContentCreationStep1
           onNext={handleNext}
           onBack={handleBack}
-          onFileSelect={(file) => setUploadedFile(file)}
+          onFileSelect={setUploadedFile}
         />
       )}
 
@@ -41,13 +39,20 @@ export default function ContentCreationFlow() {
       )}
 
       {currentStep === 3 && (
-        <ContentCreationStep3 
-        onNext={handleNext}
-        onBack={handleBack}/>
+        <ContentCreationStep3
+          onNext={handleNext}
+          onBack={handleBack}
+          file={uploadedFile}
+          onScriptGenerated={setGeneratedScript}
+        />
       )}
 
-      {currentStep == 4 && (
-        <ContentCreationStep4 onBack={handleBack} onComplete={() => navigation.goBack()} />
+      {currentStep === 4 && (
+        <ContentCreationStep4
+          onBack={handleBack}
+          onComplete={() => navigation.goBack()}
+          scriptText={generatedScript}
+        />
       )}
     </>
   );

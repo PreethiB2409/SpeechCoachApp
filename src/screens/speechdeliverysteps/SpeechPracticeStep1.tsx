@@ -40,7 +40,7 @@ export function SpeechPracticeStep1({ onNext, onBack, onFileSelect }: SpeechPrac
       {/* Title */}
       <Text style={styles.step_title}>Speech Delivery Practice</Text>
       <Text style={styles.step_subtitle}>
-        Lorem ipsum dolor sit amet, consect adipiscing elit, sed sed do eiusmod
+        Perfect speaking and connect with your audience.
       </Text>
 
       {/* Upload Box */}
