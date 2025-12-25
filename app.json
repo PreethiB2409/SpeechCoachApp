@@ -4,11 +4,13 @@
     "slug": "speechcoachFINAL",
     "version": "1.0.0",
     "orientation": "portrait",
-
+    "platforms": ["ios", "android"],
     "extra": {
-      "GEMINI_API_KEY": "AIzaSyA9f1gn2SW8Ukb7fiXM5s3L_pnlgBUV8a8"
+      "GEMINI_API_KEY": "AIzaSyB5A43IsvUjwVNlwXsrGJ1G-CLJKrO4P8k",
+      "eas": {
+        "projectId": "37504bdd-caec-42c7-ad2f-6432ebbc594c"
+      }
     },
-
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -28,8 +30,12 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "owner": "preethi2409",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/37504bdd-caec-42c7-ad2f-6432ebbc594c"
     }
   }
 }

@@ -19,9 +19,19 @@ export function SpeechPracticeStep2({
 }: SpeechPracticeStep2Props) {
 
   const fileName = file?.name ?? "Unknown";
-  const fileSize = file?.size
-    ? (file.size / (1024 * 1024)).toFixed(1) + " MB"
-    : "—";
+
+  let fileSize = "—";
+
+  if (typeof file?.size === "number") {
+    const sizeInKB = file.size / 1024;
+    const sizeInMB = sizeInKB / 1024;
+
+    if (sizeInMB >= 1) {
+      fileSize = `${Math.floor(sizeInMB * 100) / 100} MB`;
+    } else {
+      fileSize = `${Math.floor(sizeInKB)} KB`;
+    }
+  }
 
   return (
     <View style={styles.step_container}>

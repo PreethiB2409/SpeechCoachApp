@@ -105,7 +105,7 @@ export default function ConfidenceSkillBuildingScreen() {
           {renderTile(
             require("../../assets/video2.png"),
             "HBR: Speaking with Confidence",
-            "https://hbr.org/2019/09/to-overcome-your-fear-of-public-speaking-stop-thinking-about-yourself"
+            "https://www.youtube.com/watch?v=LpbBzmXrzEY"
           )}
         </View>
 

@@ -19,9 +19,19 @@ export function ContentCreationStep2({
 }: ContentCreationStep2Props) {
 
   const fileName = file?.name ?? "Unknown";
-  const fileSize = file?.size
-    ? (file.size / (1024 * 1024)).toFixed(1) + " MB"
-    : "—";
+
+  let fileSize = "—";
+
+  if (typeof file?.size === "number") {
+    const sizeInKB = file.size / 1024;
+    const sizeInMB = sizeInKB / 1024;
+
+    if (sizeInMB >= 1) {
+      fileSize = `${Math.floor(sizeInMB * 100) / 100} MB`;
+    } else {
+      fileSize = `${Math.floor(sizeInKB)} KB`;
+    }
+  }
 
   return (
     <View style={styles.step_container}>
@@ -51,7 +61,9 @@ export function ContentCreationStep2({
         <Feather name="file" size={24} color="#212525" />
 
         <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-          <Text style={{ fontSize: 14, fontWeight: "600" }}>{fileName}</Text>
+          <Text style={{ fontSize: 14, fontWeight: "600" }}>
+            {fileName}
+          </Text>
 
           <View
             style={{
@@ -69,12 +81,16 @@ export function ContentCreationStep2({
 
         {/* DELETE */}
         <TouchableOpacity onPress={onDeleteFile}>
-          <Feather name="x" size={24} color="#21252581"/>
+          <Feather name="x" size={24} color="#21252581" />
         </TouchableOpacity>
       </View>
 
+      {/* NEXT */}
       <TouchableOpacity
-        style={[styles.step_nextButton, { flexDirection: "row", gap: 8, marginTop: 440 }]}
+        style={[
+          styles.step_nextButton,
+          { flexDirection: "row", gap: 8, marginTop: 440 },
+        ]}
         onPress={onNext}
       >
         <Text style={styles.step_nextText}>Next</Text>

@@ -121,9 +121,6 @@ export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode,onSel
               onPress={() => {
                 setMode("virtual-audience");
                 setOpenDropdown(null);
-
-                // ⬅️ If user was in step 5, go back to step 4
-                onBack();
               }}
             >
               <Text style={styles.step_dropdownItemText}>Virtual Audience</Text>
