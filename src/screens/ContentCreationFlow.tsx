@@ -4,13 +4,16 @@ import { ContentCreationStep1 } from "./contentcreationsteps/ContentCreationStep
 import { ContentCreationStep2 } from "./contentcreationsteps/ContentCreationStep2";
 import { ContentCreationStep3 } from "./contentcreationsteps/ContentCreationStep3";
 import { ContentCreationStep4 } from "./contentcreationsteps/ContentCreationStep4";
+import { ViewScriptScreen } from "./contentcreationsteps/ViewScriptScreen";
 
 export default function ContentCreationFlow() {
   const navigation = useNavigation<any>();
   const [currentStep, setCurrentStep] = useState(1);
+  const [showViewScript, setShowViewScript] = useState(false);
 
   const [uploadedFile, setUploadedFile] = useState<any>(null);
   const [generatedScript, setGeneratedScript] = useState<string>("");
+  const [savedScript, setSavedScript] = useState<string>(""); // <- this is key
 
   const handleNext = () => setCurrentStep((p) => p + 1);
 
@@ -18,6 +21,15 @@ export default function ContentCreationFlow() {
     if (currentStep === 1) navigation.goBack();
     else setCurrentStep((p) => p - 1);
   };
+
+  if (showViewScript) {
+    return (
+      <ViewScriptScreen
+        scriptText={savedScript}
+        onClose={() => navigation.goBack()}
+      />
+    );
+  }
 
   return (
     <>
@@ -51,6 +63,10 @@ export default function ContentCreationFlow() {
         <ContentCreationStep4
           onBack={handleBack}
           onComplete={() => navigation.goBack()}
+          onViewScript={(content) => {
+            setSavedScript(content);   // <- content read from FILE
+            setShowViewScript(true);
+          }}
           scriptText={generatedScript}
         />
       )}

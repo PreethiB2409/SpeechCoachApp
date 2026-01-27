@@ -22,13 +22,16 @@ export default function SpeechPracticeStep7() {
     };
   }, []);
 
-  // 🎥 Select video for virtual audience
   const videoSource =
     demographic === "Students"
       ? require("../../../assets/students.mp4")
+      : demographic === "Mixed"
+      ? require("../../../assets/mixed.mp4")
       : demographic === "Professionals"
       ? require("../../../assets/professionals.mp4")
-      : require("../../../assets/mixed.mp4");
+      : demographic === "Elders"
+      ? require("../../../assets/elders.mp4")
+      : undefined;
 
   return (
     <View style={{ flex: 1, backgroundColor: "#000" }}>

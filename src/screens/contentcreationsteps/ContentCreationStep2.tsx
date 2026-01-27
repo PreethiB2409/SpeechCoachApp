@@ -1,6 +1,6 @@
 // src/components/screens/contentcreationsteps/ContentCreationStep2.tsx
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView } from "react-native";
 import styles from "../../styles";
 import { Feather } from "@expo/vector-icons";
 
@@ -17,25 +17,27 @@ export function ContentCreationStep2({
   file,
   onDeleteFile,
 }: ContentCreationStep2Props) {
-
   const fileName = file?.name ?? "Unknown";
 
   let fileSize = "—";
-
   if (typeof file?.size === "number") {
     const sizeInKB = file.size / 1024;
     const sizeInMB = sizeInKB / 1024;
-
-    if (sizeInMB >= 1) {
-      fileSize = `${Math.floor(sizeInMB * 100) / 100} MB`;
-    } else {
-      fileSize = `${Math.floor(sizeInKB)} KB`;
-    }
+    fileSize = sizeInMB >= 1
+      ? `${Math.floor(sizeInMB * 100) / 100} MB`
+      : `${Math.floor(sizeInKB)} KB`;
   }
 
   return (
-    <View style={styles.step_container}>
-
+    <ScrollView
+      contentContainerStyle={{
+        flexGrow: 1,
+        paddingHorizontal: 24,
+        paddingTop: 115,
+        paddingBottom: 40,
+        backgroundColor: "#fff",
+      }}
+    >
       {/* BACK */}
       <TouchableOpacity onPress={onBack} style={styles.step_backButton}>
         <Feather name="chevron-left" size={24} color="#212525" />
@@ -79,22 +81,24 @@ export function ContentCreationStep2({
           </Text>
         </View>
 
-        {/* DELETE */}
         <TouchableOpacity onPress={onDeleteFile}>
           <Feather name="x" size={24} color="#21252581" />
         </TouchableOpacity>
       </View>
 
+      {/* FLEX SPACER */}
+      <View style={{ flex: 1 }} />
+
       {/* NEXT */}
       <TouchableOpacity
         style={[
           styles.step_nextButton,
-          { flexDirection: "row", gap: 8, marginTop: 440 },
+          { flexDirection: "row", gap: 8 },
         ]}
         onPress={onNext}
       >
         <Text style={styles.step_nextText}>Next</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }

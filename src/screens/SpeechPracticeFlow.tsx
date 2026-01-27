@@ -21,7 +21,7 @@ export default function SpeechPracticeFlow() {
   const [uploadedFile, setUploadedFile] = useState<any>(null);
 
   const [demographic, setDemographic] = useState<
-    "Mixed" | "Students" | "Professionals" | null
+    "Mixed" | "Students" | "Professionals" | "Elders" | null
   >(null);
 
   // ----------------------------------------------------------

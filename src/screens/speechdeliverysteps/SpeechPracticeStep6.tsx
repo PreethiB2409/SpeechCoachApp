@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Video, ResizeMode } from "expo-av";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -9,7 +9,7 @@ interface Step6Props {
   onNext: () => void;
   onBack: () => void;
   videoType: "virtual" | "mirror";
-  demographic: "Mixed" | "Students" | "Professionals" | null;
+  demographic: "Mixed" | "Students" | "Professionals" | "Elders" | null;
 }
 
 export function SpeechPracticeStep6({
@@ -20,7 +20,6 @@ export function SpeechPracticeStep6({
 }: Step6Props) {
   const videoRef = useRef<Video>(null);
 
-  // ✅ New Expo Camera permission hook
   const [permission, requestPermission] = useCameraPermissions();
 
   useEffect(() => {
@@ -29,13 +28,23 @@ export function SpeechPracticeStep6({
     }
   }, [videoType]);
 
-  // ✅ Virtual audience video selection
+  // Ensure video is muted when component mounts or video changes
+  useEffect(() => {
+    if (videoRef.current && videoType === "virtual") {
+      videoRef.current.setIsMutedAsync(true);
+    }
+  }, [videoType, demographic]);
+
   const videoSource =
     demographic === "Students"
       ? require("../../../assets/students.mp4")
+      : demographic === "Mixed"
+      ? require("../../../assets/mixed.mp4")
       : demographic === "Professionals"
       ? require("../../../assets/professionals.mp4")
-      : require("../../../assets/mixed.mp4");
+      : demographic === "Elders"
+      ? require("../../../assets/elders.mp4")
+      : undefined;
 
   return (
     <View style={styles.step_container}>
@@ -69,33 +78,58 @@ export function SpeechPracticeStep6({
             />
           )
         ) : (
-          <Video
-            ref={videoRef}
-            source={videoSource}
-            style={{ width: "100%", height: "100%" }}
-            resizeMode={ResizeMode.CONTAIN}
-            shouldPlay
-            isLooping
-            isMuted
-          />
+          videoSource && (
+            <Video
+              ref={videoRef}
+              source={videoSource}
+              style={{ width: "100%", height: "100%" }}
+              resizeMode={ResizeMode.CONTAIN}
+              shouldPlay
+              isLooping
+              isMuted={true}
+              volume={0}
+            />
+          )
         )}
       </View>
 
-      {/* SETTINGS (UNCHANGED UI) */}
+      {/* SETTINGS */}
       <View style={{ marginTop: 30 }}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginBottom: 14,
+          }}
+        >
           <Text style={{ fontSize: 16, color: "#111" }}>Camera</Text>
           <Text style={{ fontSize: 16, color: "#666" }}>
-            {videoType === "mirror" ? "iPhone Front Camera" : "Virtual Audience"}
+            {videoType === "mirror"
+              ? "iPhone Front Camera"
+              : "Virtual Audience"}
           </Text>
         </View>
 
-        <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginBottom: 14,
+          }}
+        >
           <Text style={{ fontSize: 16, color: "#111" }}>Mic</Text>
-          <Text style={{ fontSize: 16, color: "#666" }}>Built-in Microphone</Text>
+          <Text style={{ fontSize: 16, color: "#666" }}>
+            Built-in Microphone
+          </Text>
         </View>
 
-        <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 14 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginBottom: 14,
+          }}
+        >
           <Text style={{ fontSize: 16, color: "#111" }}>Speaker</Text>
           <Text style={{ fontSize: 16, color: "#666" }}>iPhone Speaker</Text>
         </View>

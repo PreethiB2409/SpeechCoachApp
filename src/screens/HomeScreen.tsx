@@ -2,17 +2,45 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../styles';
 import AuthBg from "../../assets/home.svg"; 
+import { supabase } from "../lib/supabase";
 
 export default function HomeScreen() {
   const navigation = useNavigation<any>();
+  const [userName, setUserName] = useState('User');
 
+  useEffect(() => {
+    loadUserName();
+  }, []);
+
+  const loadUserName = async () => {
+    try {
+      // Get user email from AsyncStorage
+      const userEmail = await AsyncStorage.getItem('userEmail');
+      
+      if (userEmail) {
+        // Fetch user details from database
+        const { data: user, error } = await supabase
+          .from("users")
+          .select("name")
+          .eq("email", userEmail)
+          .single();
+
+        if (user && !error) {
+          setUserName(user.name);
+        }
+      }
+    } catch (error) {
+      console.error('Error loading user name:', error);
+    }
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.home_container}>
       <Text style={styles.home_greeting}>
-        Hello, Arjun!
+        Hello, {userName}!
       </Text>
 
       <View style={styles.home_card}>

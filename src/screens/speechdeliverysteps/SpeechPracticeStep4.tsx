@@ -14,7 +14,7 @@ interface Props {
   onNext: () => void;
   onBack: () => void;
   onSwitchToMirrorMode: () => void;
-  onSelectDemographic: (demo: "Mixed" | "Students" | "Professionals") => void;
+  onSelectDemographic: (demo: "Mixed" | "Students" | "Professionals" | "Elders") => void;
 }
 
 export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode,onSelectDemographic }: Props) {
@@ -205,7 +205,7 @@ export function SpeechPracticeStep4({ onNext, onBack, onSwitchToMirrorMode,onSel
                               setDemographic(item);
                               setOpenDropdown(null);
 
-                              if (item === "Mixed" || item === "Students" || item === "Professionals") {
+                              if (item === "Mixed" || item === "Students" || item === "Professionals" || item === "Elders") {
                                 onSelectDemographic(item);
                               }
                             }}

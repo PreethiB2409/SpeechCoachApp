@@ -597,7 +597,7 @@ googleText: {
     paddingTop: vs(90),
     paddingBottom: vs(30),
     backgroundColor: "#FFFFFF",
-    minHeight: "100%",
+    flex: 1,
   },
 
   step_backButton: {

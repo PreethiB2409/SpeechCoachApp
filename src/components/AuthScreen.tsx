@@ -9,6 +9,7 @@ import {
   Alert,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AuthBg from "../../assets/auth.svg"; 
 import styles from "../styles";
 import { supabase } from "../lib/supabase";
@@ -56,6 +57,9 @@ export default function AuthScreen() {
           return;
         }
 
+        // Store user email in AsyncStorage
+        await AsyncStorage.setItem('userEmail', email);
+
         Alert.alert("Success", "Account created successfully!", [
           { text: "OK", onPress: () => navigation.navigate("Main") }
         ]);
@@ -73,6 +77,9 @@ export default function AuthScreen() {
           setLoading(false);
           return;
         }
+
+        // Store user email in AsyncStorage
+        await AsyncStorage.setItem('userEmail', email);
 
         // Credentials are correct
         navigation.navigate("Main");

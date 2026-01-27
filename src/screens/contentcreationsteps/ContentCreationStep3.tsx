@@ -238,7 +238,7 @@ export function ContentCreationStep3({
             <View
               style={[
                 styles.step_inputBox,
-                { height: 100, paddingVertical: 10, alignItems: "flex-start" },
+                { height: 130, paddingVertical: 10, alignItems: "flex-start" },
               ]}
             >
               <TextInput
@@ -260,7 +260,7 @@ export function ContentCreationStep3({
               style={[
                 styles.step_nextButton,
                 {
-                  marginTop: 24,
+                  marginTop: 75,
                   opacity: loading ? 0.7 : 1,
                   flexDirection: "row",
                   justifyContent: "center",
